@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Newsreader:ital@0;1&display=swap');
+
+:root {
+  --ink: #1a1714;
+  --ink-soft: #4a443d;
+  --paper: #f4efe6;
+  --paper-card: #fbf8f1;
+  --line: #ddd4c4;
+  --amber: #c8651b;
+  --amber-deep: #9c4d13;
+  --green: #4a6b3f;
+  --red: #a8362b;
+  --shadow: 0 1px 2px rgba(26, 23, 20, 0.06), 0 8px 24px rgba(26, 23, 20, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Newsreader', Georgia, serif;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(200, 101, 27, 0.04), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(74, 107, 63, 0.04), transparent 40%);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.display { font-family: 'Fraunces', Georgia, serif; }
+
+/* ---------- Layout ---------- */
+.shell { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand .mark {
+  width: 26px; height: 26px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 6px;
+  display: grid; place-items: center;
+  font-size: 0.95rem;
+}
+.topbar .meta { font-size: 0.9rem; color: var(--ink-soft); display: flex; gap: 16px; align-items: center; }
+
+/* ---------- Auth screen ---------- */
+.auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.auth-card {
+  width: 100%; max-width: 400px;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 40px 34px;
+  box-shadow: var(--shadow);
+}
+.auth-card h1 { font-family: 'Fraunces', serif; font-size: 2rem; letter-spacing: -0.03em; margin-bottom: 4px; }
+.auth-card .tag { color: var(--ink-soft); margin-bottom: 28px; font-style: italic; }
+
+/* ---------- Forms ---------- */
+label { display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin-bottom: 6px; }
+input, select, textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
+
+button {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+button:active { transform: translateY(1px); }
+.btn-primary {
+  width: 100%;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 13px;
+  font-size: 1.02rem;
+}
+.btn-primary:hover { background: #000; }
+.btn-amber { background: var(--amber); color: #fff; padding: 10px 18px; }
+.btn-amber:hover { background: var(--amber-deep); }
+.btn-ghost { background: transparent; color: var(--ink-soft); padding: 6px 10px; font-family: 'Newsreader', serif; }
+.btn-ghost:hover { color: var(--ink); }
+.link { background: none; color: var(--amber-deep); text-decoration: underline; padding: 0; font-family: inherit; font-weight: 500; }
+
+.error { color: var(--red); font-size: 0.9rem; margin-bottom: 14px; }
+
+/* ---------- Dashboard ---------- */
+.dash-head { display: flex; justify-content: space-between; align-items: flex-end; margin: 36px 0 20px; }
+.dash-head h2 { font-family: 'Fraunces', serif; font-size: 2.2rem; letter-spacing: -0.03em; }
+.dash-head .sub { color: var(--ink-soft); font-style: italic; }
+
+.quota { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 24px; }
+.quota b { color: var(--ink); }
+
+.cards { display: flex; flex-direction: column; gap: 12px; }
+
+.doc-card {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow);
+}
+.doc-card.status-Expired { border-left-color: var(--red); }
+.doc-card.status-Soon { border-left-color: var(--amber); }
+.doc-card.status-Ok { border-left-color: var(--green); }
+
+.doc-main { flex: 1; min-width: 0; }
+.doc-name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.15rem; }
+.doc-cat { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+.doc-meta { font-size: 0.92rem; color: var(--ink-soft); margin-top: 4px; }
+
+.badge { font-size: 0.78rem; padding: 4px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; font-family: 'Fraunces', serif; }
+.badge.status-Expired { background: #f3dcd9; color: var(--red); }
+.badge.status-Soon { background: #f6e4cf; color: var(--amber-deep); }
+.badge.status-Ok { background: #dfe8d9; color: var(--green); }
+
+.doc-actions { display: flex; gap: 6px; }
+
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-soft);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  font-style: italic;
+}
+
+/* ---------- Modal ---------- */
+.overlay { position: fixed; inset: 0; background: rgba(26, 23, 20, 0.4); display: grid; place-items: center; padding: 20px; z-index: 50; }
+.modal { background: var(--paper-card); border-radius: 14px; padding: 32px; width: 100%; max-width: 440px; box-shadow: var(--shadow); }
+.modal h3 { font-family: 'Fraunces', serif; font-size: 1.5rem; margin-bottom: 20px; letter-spacing: -0.02em; }
+.modal-actions { display: flex; gap: 10px; margin-top: 4px; }
+.modal-actions button { flex: 1; padding: 12px; }
+
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+@media (max-width: 560px) {
+  .dash-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .row2 { grid-template-columns: 1fr; }
+  .doc-card { flex-wrap: wrap; }
+}
